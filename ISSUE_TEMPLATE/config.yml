@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/BothyBox/bothy/security/advisories/new
+    about: Never open a public issue for a vulnerability.
+  - name: Documentation
+    url: https://bothybox.com/docs/
+    about: Installing, upgrading and using Bothy.
