@@ -1,23 +1,33 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="BothyBox: a small console for the machine you run things on" width="100%" />
+<img src="assets/banner.svg" alt="BothyBox. One box. Nothing hidden. Home for everything you run." width="100%" />
 
 <br/>
 
-**Bothy shows you everything running on your machine by asking Docker, never by reading a list somebody has to keep
-up to date.** Around it come the parts your projects don't ship: an edge, sign-in, dashboards, logs, a shared
-database, backups and updates.
+**BothyBox shows you everything running on your machine by asking Docker, never by reading a list somebody has to
+keep up to date.**
+<br/>Around it come the parts your projects don't ship: an edge, sign-in, dashboards, logs, a shared database,
+backups and updates.
+
+<br/>
 
 [![bothybox.com](https://img.shields.io/badge/bothybox.com-Visit-ffd58a?style=for-the-badge&labelColor=09090c)](https://bothybox.com)
 [![Install](https://img.shields.io/badge/Docs-Install-f3f2ee?style=for-the-badge&labelColor=09090c)](https://bothybox.com/docs/installing/)
 [![Source](https://img.shields.io/badge/Source-MIT-22c55e?style=for-the-badge&logo=github&logoColor=white&labelColor=09090c)](https://github.com/BothyBox/bothy)
 
-<img src="https://raw.githubusercontent.com/BothyBox/bothy/main/docs/assets/overview.png" alt="The Bothy overview page: a status bar, one card per running system, and live CPU, memory and network charts" width="92%" />
+<img src="assets/divider.svg" alt="" width="100%" />
 
-| Repository | What is in it |
-|---|---|
-| [**bothy**](https://github.com/BothyBox/bothy) | The product: the console, the CLI, the stacks and the updater |
-| [**website**](https://github.com/BothyBox/website) | bothybox.com |
+<img src="assets/features.svg" alt="Finds what Docker runs, start and stop, your files and notes, dashboards, logs, roles and sign-in, shared database, backups, updates, themes, the bothy command" width="100%" />
+
+<img src="https://raw.githubusercontent.com/BothyBox/bothy/main/docs/assets/overview.png" alt="The BothyBox overview page: a status bar, one card per running system, and live CPU, memory and network charts" width="92%" />
+
+<img src="assets/divider.svg" alt="" width="100%" />
+
+<a href="https://github.com/orgs/BothyBox/repositories"><img src="assets/repos.svg" alt="bothy, the product. website, the site at bothybox.com." width="100%" /></a>
+
+[**bothy**](https://github.com/BothyBox/bothy) · [**website**](https://github.com/BothyBox/website)
+
+<img src="assets/divider.svg" alt="" width="100%" />
 
 [Documentation](https://bothybox.com/docs/) ·
 [Releases](https://github.com/BothyBox/bothy/releases) ·

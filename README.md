@@ -1,3 +1,5 @@
+<img src="profile/assets/banner.svg" alt="BothyBox. One box. Nothing hidden." width="100%" />
+
 # BothyBox/.github
 
 The organisation's profile page, the default community files for its repositories, and the brand.

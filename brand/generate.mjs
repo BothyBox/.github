@@ -1,17 +1,25 @@
 #!/usr/bin/env node
-// Writes every logo file in this repo from the one source of the mark: src/brand/cube.ts in BothyBox/website.
-//   node brand/generate.mjs <path to a website checkout>     (Node 24+, then: uv run brand/rasterise.py)
-import { writeFileSync, readFileSync } from 'node:fs';
+// Writes every brand file in all three repositories from the one source of the mark: src/brand/cube.ts in
+// BothyBox/website (the words are in animations.mjs). Node 24+, then: uv run brand/rasterise.py
+//   node brand/generate.mjs <website checkout> [<product checkout>]
+import { writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import * as art from './animations.mjs';
 
 const site = resolve(process.argv[2] ?? '../website');
 const c = await import(pathToFileURL(resolve(site, 'src/brand/cube.ts')));
 const here = dirname(fileURLToPath(import.meta.url));
-const out = (p, s) => writeFileSync(resolve(here, '..', p), s.endsWith('\n') ? s : s + '\n');
+const product = process.argv[3] ? resolve(process.argv[3]) : null;
+const into = (root) => (p, s) => {
+  const file = resolve(root, p);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, s.endsWith('\n') ? s : s + '\n');
+};
+const out = into(resolve(here, '..'));
 
 const NS = 'xmlns="http://www.w3.org/2000/svg"';
-const { INK, PAPER, AMBER, LOCKUP, LOCKUP_WIDTH, LOCKUP_VIEWBOX } = c;
+const { INK, PAPER, AMBER, LOCKUP, LOCKUP_VIEWBOX } = c;
 const word = (fg) =>
   `<g transform="translate(${LOCKUP.icon + LOCKUP.gap} 0)" fill="${fg}" fill-rule="evenodd">${c.wordmarkPaths()}</g>`;
 
@@ -23,15 +31,24 @@ out('brand/logo/bothybox-on-dark.svg',
   `<svg ${NS} viewBox="${LOCKUP_VIEWBOX}">${c.lockupInner({ fg: PAPER, lid: AMBER, id: 'bb' })}</svg>`);
 // On a light page the cube's paper faces would vanish, so it sits on its ink tile.
 const tile = c.iconSVG('favicon').replace(/<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/<style>.*?<\/style>/, '');
-out('brand/logo/bothybox-on-light.svg',
-  `<svg ${NS} viewBox="${LOCKUP_VIEWBOX}"><g transform="translate(0 ${LOCKUP.top}) scale(${LOCKUP.icon / 64})">${tile}</g>${word(INK)}</svg>`);
+const onLight = `<svg ${NS} viewBox="${LOCKUP_VIEWBOX}"><g transform="translate(0 ${LOCKUP.top}) scale(${LOCKUP.icon / 64})">${tile}</g>${word(INK)}</svg>`;
+out('brand/logo/bothybox-on-light.svg', onLight);
 
-const w = 1280, h = 360, lw = 760, scale = lw / LOCKUP_WIDTH;
-const banner = (width, height, y, line) =>
-  `<svg ${NS} viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="BothyBox: ${line}">` +
-  `<rect width="${width}" height="${height}" rx="24" fill="${INK}"/>` +
-  `<g transform="translate(${(width - lw) / 2} ${y}) scale(${scale.toFixed(4)}) translate(0 ${-LOCKUP.top})">${c.lockupInner({ fg: PAPER, lid: AMBER, id: 'bb' })}</g>` +
-  `<text x="${width / 2}" y="${y + LOCKUP.height * scale + 70}" text-anchor="middle" fill="${PAPER}" fill-opacity=".78" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="30">${line}</text></svg>`;
-const LINE = 'A small console for the machine you run things on';
-out('profile/assets/banner.svg', banner(w, h, 84, LINE));
-out('brand/logo/social-preview.svg', banner(1280, 640, 204, LINE).replace('rx="24"', 'rx="0"'));
+// The animated README images.
+out('brand/logo/social-preview.svg', art.social(c));
+for (const name of ['banner', 'divider', 'features', 'repos']) out(`profile/assets/${name}.svg`, art[name](c));
+
+const web = into(site);
+for (const name of ['banner', 'divider']) web(`.github/assets/${name}.svg`, art[name](c));
+
+if (product) {
+  const app = into(product);
+  for (const name of ['banner', 'divider', 'features', 'discovery']) app(`docs/assets/brand/${name}.svg`, art[name](c));
+  app('docs/brand/cube.svg', sized(c.iconSVG('favicon')).replace('width="1024" height="1024"', 'width="96" height="96"'));
+  app('docs/brand/logo-dark.svg', `<svg ${NS} viewBox="${LOCKUP_VIEWBOX}">${c.lockupInner({ fg: PAPER, lid: AMBER, id: 'bb' })}</svg>`);
+  app('docs/brand/logo-light.svg', onLight);
+  // The console's wordmark: the letters alone, in the colour of whatever it sits on.
+  const { width } = c.layoutWord();
+  app('apps/bothy-web/web/public/wordmark.svg',
+    `<svg ${NS} viewBox="0 0 ${width} 126" width="${width}" height="126" fill="currentColor" fill-rule="evenodd">${c.wordmarkPaths()}</svg>`);
+}
