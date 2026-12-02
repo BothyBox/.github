@@ -44,3 +44,6 @@ node brand/generate.mjs ../website ../bothy && uv run brand/rasterise.py
 
 The animations are self-contained SVG with CSS keyframes only (GitHub runs no script in an image), their resting
 state is the finished picture, and `prefers-reduced-motion` stops them.
+
+**Who may use the mark.** The BothyBox name and the Cube are not licensed for reuse: use them only to refer to
+BothyBox itself (a link, a review, an article). See [LICENSE](../LICENSE).

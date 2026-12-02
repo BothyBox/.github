@@ -13,7 +13,7 @@ backups and updates.
 
 [![bothybox.com](https://img.shields.io/badge/bothybox.com-Visit-ffd58a?style=for-the-badge&labelColor=09090c)](https://bothybox.com)
 [![Install](https://img.shields.io/badge/Docs-Install-f3f2ee?style=for-the-badge&labelColor=09090c)](https://bothybox.com/docs/installing/)
-[![Source](https://img.shields.io/badge/Source-MIT-22c55e?style=for-the-badge&logo=github&logoColor=white&labelColor=09090c)](https://github.com/BothyBox/bothy)
+[![Source](https://img.shields.io/badge/Free%20to%20use-FSL--1.1--MIT-22c55e?style=for-the-badge&logo=github&logoColor=white&labelColor=09090c)](https://github.com/BothyBox/bothy)
 
 <img src="assets/divider.svg" alt="" width="100%" />
 
@@ -36,6 +36,6 @@ backups and updates.
 [Accessibility](https://bothybox.com/accessibility/)
 
 <sub>A bothy is a small stone hut in the Scottish hills, left unlocked, that anyone can shelter in.<br/>
-Free and open source under the MIT licence. Built by <a href="https://yehudabriskman.com">Yehuda Briskman</a>.</sub>
+Free to use under the Functional Source License (FSL-1.1-MIT); each release turns MIT after two years. Built by <a href="https://yehudabriskman.com">Yehuda Briskman</a>.</sub>
 
 </div>
